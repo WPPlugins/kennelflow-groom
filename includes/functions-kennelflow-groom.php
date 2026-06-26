@@ -1,56 +1,26 @@
 <?php
 /**
- * KennelFlow Groom (WordPress.org shell) — helpers.
+ * GroomPress public helpers.
  *
- * @package KennelFlow_Groom
+ * @package GroomPress
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Namespace-prefixed KennelFlow Core API (WP.org and full Core builds).
+ * Top-level GroomPress Salon admin menu slug (`add_menu_page` parent).
+ *
+ * @return string
  */
-const LTKFB_GROOM_CORE_API_NS = 'Landtech\\KennelFlow\\Core\\';
+function groompress_get_salon_menu_slug() {
+	return apply_filters( 'groompress_salon_menu_slug', 'groompress-salon' );
+}
 
 /**
- * Whether KennelFlow Core is loaded.
+ * Whether KennelFlow Vet EMR capabilities are available (groomer medical access integration).
  *
  * @return bool
  */
-function ltkfb_groom_is_core_active() {
-	return defined( 'LTKF_CORE_VERSION' );
-}
-
-/**
- * Hub menu parent slug (matches KennelFlow Core).
- *
- * @return string
- */
-function ltkfb_groom_get_hub_menu_slug() {
-	$cb = LTKFB_GROOM_CORE_API_NS . 'ltkf_get_hub_menu_slug';
-	if ( function_exists( $cb ) ) {
-		return (string) call_user_func( $cb );
-	}
-	if ( function_exists( 'ltkf_get_hub_menu_slug' ) ) {
-		return (string) ltkf_get_hub_menu_slug();
-	}
-
-	return (string) apply_filters( 'ltkfb_groom_hub_menu_slug_fallback', 'kennelflow-hub' );
-}
-
-/**
- * Shared pet post type slug from Core when available.
- *
- * @return string
- */
-function ltkfb_groom_get_pet_post_type() {
-	$cb = LTKFB_GROOM_CORE_API_NS . 'ltkf_get_pet_post_type';
-	if ( function_exists( $cb ) ) {
-		return (string) call_user_func( $cb );
-	}
-	if ( function_exists( 'ltkf_get_pet_post_type' ) ) {
-		return (string) ltkf_get_pet_post_type();
-	}
-
-	return 'ltkf_pet';
+function kennelflow_groom_vet_emr_active() {
+	return class_exists( 'KennelFlow_Vet_Capabilities' );
 }

@@ -2,8 +2,8 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * This shell release does not persist options. Future releases may delete
- * `ltkfb_groom_%` keys here if stored.
+ * Commission rows and role assignments are not removed automatically.
+ * Delete options here if you add persistent settings that should be cleared on uninstall.
  *
  * @package KennelFlow_Groom
  */
