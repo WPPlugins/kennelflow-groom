@@ -1,10 +1,10 @@
 === KennelFlow Groom ===
 Contributors: brelandr
 Tags: pets, grooming, kennel, salon, calendar
-Requires at least: 6.0
-Tested up to: 7.1
+Requires at least: 6.2
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.6
+Stable tag: 0.2.7
 Text Domain: kennelflow-groom
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -90,6 +90,10 @@ Core grooming features run entirely on your site. Optional completion SMS uses *
 **Developer:** Randy Breland ([brelandr](https://profiles.wordpress.org/brelandr/)), [Land Tech Web Designs](https://landtechwebdesigns.com). Contact: sales@landtechwebdesigns.com
 
 == Changelog ==
+
+= 0.2.7 =
+* Requires at least WordPress 6.2 ( `%i` placeholder support in prepared queries).
+* Compatibility: WordPress 7.2; Plugin Check — remove Tested up to from plugin header.
 
 = 0.2.6 =
 * Groom Pro session photos: pass calendar settings for all calendar viewers (not only users who can create bookings); grant groomers `upload_files` when Groom Pro is active.
